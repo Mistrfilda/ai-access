@@ -45,6 +45,7 @@ final class Chat extends AIAccess\Chat\Chat
 		?float $temperature = null,
 		?float $topK = null,
 		?float $topP = null,
+		?array $cacheControl = null,
 	): static
 	{
 		$this->options = array_merge($this->options, array_filter(
@@ -54,6 +55,7 @@ final class Chat extends AIAccess\Chat\Chat
 				'temperature' => $temperature,
 				'top_k' => $topK,
 				'top_p' => $topP,
+				'cache_control' => $cacheControl,
 			],
 			fn($value) => $value !== null,
 		));
